@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Varlei Giannei — Design, IA e Automação</title>
+<meta name="description" content="Designer multidisciplinar e desenvolvedor de automações com IA. Branding, social media, produto digital e sistemas de IA." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D0D0D;
+    --bg-raised: #161616;
+    --line: #262626;
+    --ink: #F4F4F2;
+    --ink-dim: #9A9A96;
+    --accent: #FF4500;
+    --accent-dim: #7a2200;
+    --maroon: #7A1F1F;
+    --radius: 2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.02;
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,13,13,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;}
+  .logo{font-family:'Barlow Condensed';font-weight:800;font-size:20px;letter-spacing:0.02em;text-transform:uppercase;}
+  .navlinks{display:flex;gap:32px;font-size:14px;color:var(--ink-dim);}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks{display:none;}
+  @media(min-width:780px){.navlinks{display:flex;}}
+  .nav-cta{
+    border:1px solid var(--line);
+    padding:9px 18px;
+    font-size:13px;
+    border-radius:var(--radius);
+    transition:border-color .2s, color .2s;
+  }
+  .nav-cta:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* HERO */
+  .hero{padding:120px 0 90px;border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:22px;display:block;
+  }
+  .hero h1{
+    font-size:clamp(42px,7vw,88px);
+    max-width:15ch;
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero p{
+    font-size:18px;color:var(--ink-dim);max-width:44ch;margin-bottom:36px;
+  }
+  .btnrow{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;font-size:14px;font-weight:500;
+    border-radius:var(--radius);
+  }
+  .btn-primary{background:var(--accent);color:#0D0D0D;font-weight:600;}
+  .btn-primary:hover{background:#ff5c26;}
+  .btn-ghost{border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--ink-dim);}
+
+  /* SECTION HEAD */
+  .section{padding:100px 0;border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:56px;max-width:640px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(32px,4.5vw,52px);margin-bottom:14px;}
+  .section-head p{color:var(--ink-dim);font-size:16px;max-width:52ch;}
+
+  /* ABOUT PILLARS */
+  .pillars{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:1fr;}
+  @media(min-width:780px){.pillars{grid-template-columns:repeat(3,1fr);}}
+  .pillar{background:var(--bg);padding:36px 32px;}
+  .pillar .num{font-family:'Barlow Condensed';font-size:14px;color:var(--accent);font-weight:700;display:block;margin-bottom:18px;}
+  .pillar h3{font-size:22px;margin-bottom:12px;text-transform:none;}
+  .pillar p{color:var(--ink-dim);font-size:15px;}
+
+  /* IA PROJECTS */
+  .proj-list{display:flex;flex-direction:column;}
+  .proj{
+    display:grid;grid-template-columns:1fr;gap:18px;
+    padding:34px 0;border-top:1px solid var(--line);
+    align-items:baseline;
+  }
+  @media(min-width:780px){.proj{grid-template-columns:80px 1.1fr 1.4fr;gap:32px;align-items:start;}}
+  .proj:last-child{border-bottom:1px solid var(--line);}
+  .proj .idx{font-family:'Barlow Condensed';font-size:14px;color:var(--ink-dim);}
+  .proj h3{font-size:26px;margin-bottom:10px;text-transform:none;}
+  .proj p{color:var(--ink-dim);font-size:15px;margin-bottom:14px;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-size:11px;letter-spacing:0.04em;text-transform:uppercase;
+    border:1px solid var(--line);color:var(--ink-dim);
+    padding:5px 10px;border-radius:20px;
+  }
+
+  /* DESIGN GRID */
+  .cat-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px;}
+  .cat-tab{
+    font-size:13px;padding:9px 16px;border:1px solid var(--line);border-radius:20px;
+    color:var(--ink-dim);cursor:pointer;transition:.2s;background:transparent;font-family:'Inter';
+  }
+  .cat-tab.active,.cat-tab:hover{border-color:var(--accent);color:var(--ink);}
+  .gallery{display:grid;grid-template-columns:1fr;gap:24px;}
+  @media(min-width:640px){.gallery{grid-template-columns:1fr 1fr;}}
+  .card{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .card .thumb{aspect-ratio:16/10;overflow:hidden;background:#000;}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s;}
+  .card:hover .thumb img{transform:scale(1.04);}
+  .card .meta{padding:20px 22px;}
+  .card .meta .kicker{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;display:block;}
+  .card .meta h4{font-family:'Barlow Condensed';font-size:22px;text-transform:none;font-weight:700;}
+  .card .meta p{font-size:13px;color:var(--ink-dim);margin-top:4px;}
+  .cat-group{display:none;}
+  .cat-group.active{display:block;}
+
+  /* multi-image project cards */
+  .pgrid{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media(min-width:640px){.pgrid{grid-template-columns:1fr 1fr;}}
+  .pcard{background:var(--bg-raised);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .pcard .phead{padding:18px 20px 0;}
+  .pcard .phead .kicker{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:4px;display:block;}
+  .pcard .phead h4{font-family:'Barlow Condensed';font-size:22px;text-transform:none;font-weight:700;}
+  .pcard .phead p{font-size:13px;color:var(--ink-dim);margin:4px 0 16px;}
+  .pcard .pshots{display:grid;gap:2px;background:var(--line);}
+  .pcard .pshots.n1{grid-template-columns:1fr;}
+  .pcard .pshots.n2{grid-template-columns:1fr 1fr;}
+  .pcard .pshots.n3{grid-template-columns:1fr 1fr 1fr;}
+  .pcard .pshots.n4{grid-template-columns:1fr 1fr;}
+  .pcard .pshots.n5,.pcard .pshots.n6,.pcard .pshots.n7,.pcard .pshots.n8{grid-template-columns:repeat(3,1fr);}
+  .pcard .pshots a{display:block;aspect-ratio:1/1;overflow:hidden;background:#000;}
+  .pcard .pshots img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+  .pcard .pshots a:hover img{transform:scale(1.06);}
+  .pcard.wide{grid-column:1/-1;}
+  @media(min-width:640px){.pgrid.g3{grid-template-columns:repeat(3,1fr);}}
+
+  /* CONTACT */
+  .contact{padding:110px 0;text-align:left;}
+  .contact h2{font-size:clamp(36px,6vw,64px);max-width:16ch;margin-bottom:28px;}
+  .contact p{color:var(--ink-dim);font-size:17px;max-width:46ch;margin-bottom:38px;}
+
+  footer{padding:28px 0;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-dim);flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo">Varlei Giannei</a>
+      <div class="navlinks">
+        <a href="#sobre">Sobre</a>
+        <a href="#ia">IA &amp; Automação</a>
+        <a href="#design">Design</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a class="nav-cta" href="https://wa.me/5519983563079" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Portfolio 2026</span>
+    <h1>Design que pensa. <em>IA</em> que executa.</h1>
+    <p>Combino mais de 12 anos de design — branding, social media, produto digital — com inteligência artificial e automação para criar sistemas e marcas que funcionam de verdade.</p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="https://wa.me/5519983563079" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-ghost" href="#design">Ver trabalhos de design</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sobre">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Quem sou</span>
+      <h2>Do design ao código</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">01</span>
+        <h3>Venho do design</h3>
+        <p>Background em design gráfico, cenografia e educação social. Aprendi que forma e função precisam coexistir.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">02</span>
+        <h3>Vivi o mundo</h3>
+        <p>Morei e trabalhei em China, Vietnã, Tailândia, Amsterdã e Berlim. Essa experiência moldou minha forma de resolver problemas.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">03</span>
+        <h3>Hoje faço IA funcionar</h3>
+        <p>Desenvolvo automações, agentes de IA e produtos digitais para infoprodutores e pequenas empresas. Código, lógica e criatividade no mesmo lugar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ia">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O que já construí</span>
+      <h2>IA &amp; Automação</h2>
+      <p>Quatro projetos selecionados — do produto SaaS a agentes autônomos.</p>
+    </div>
+    <div class="proj-list">
+      <div class="proj">
+        <span class="idx">01/04</span>
+        <h3>CRM Vitor Viajante</h3>
+        <div>
+          <p>CRM completo com agente SDR integrado. Qualificação automática de leads, pipeline visual, score de temperatura e integração com WhatsApp. Do zero à produção em menos de um mês.</p>
+          <div class="tags"><span class="tag">Claude</span><span class="tag">n8n</span><span class="tag">Supabase</span><span class="tag">Lovable</span><span class="tag">Z-API</span></div>
+        </div>
+      </div>
+      <div class="proj">
+        <span class="idx">02/04</span>
+        <h3>Agente Workana</h3>
+        <div>
+          <p>Agente autônomo que lê vagas no Workana, avalia fit com meu perfil e gera propostas personalizadas no meu estilo — enviadas por e-mail para revisão antes de qualquer envio.</p>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Playwright</span><span class="tag">Claude API</span><span class="tag">GitHub</span></div>
+        </div>
+      </div>
+      <div class="proj">
+        <span class="idx">03/04</span>
+        <h3>NUNKI</h3>
+        <div>
+          <p>Sistema de dois agentes para criação de conteúdo no Instagram. Um agente pesquisa e sugere pautas, o outro escreve as legendas com a voz da marca.</p>
+          <div class="tags"><span class="tag">Claude</span><span class="tag">n8n</span><span class="tag">Supabase</span></div>
+        </div>
+      </div>
+      <div class="proj">
+        <span class="idx">04/04</span>
+        <h3>Bot de Qualificação WhatsApp</h3>
+        <div>
+          <p>Chatbot com IA para qualificação de leads via WhatsApp. Sistema de score automático, persona adaptável e integração com CRM para registro e acompanhamento.</p>
+          <div class="tags"><span class="tag">Claude</span><span class="tag">Unichat</span><span class="tag">n8n</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="design">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Portfólio de design</span>
+      <h2>Branding, social e produto</h2>
+      <p>12 anos de trabalhos em identidade visual, conteúdo para redes sociais, ilustração e design de produto.</p>
+    </div>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active" data-cat="all">Tudo</button>
+      <button class="cat-tab" data-cat="branding">Branding</button>
+      <button class="cat-tab" data-cat="social">Redes Sociais</button>
+      <button class="cat-tab" data-cat="illustration">Ilustração</button>
+      <button class="cat-tab" data-cat="product">Product Design</button>
+    </div>
+
+    <div class="pgrid" id="gallery">
+
+      <!-- BRANDING -->
+      <div class="pcard wide" data-cat="branding">
+        <div class="phead">
+          <span class="kicker">Branding</span>
+          <h4>Coral Magnum Cantorum</h4>
+          <p>Identidade visual completa — variações de logotipo e peças de divulgação para grupo coral.</p>
+        </div>
+        <div class="pshots n7">
+          <a href="branding-magnum-cantorum-logo.png" target="_blank"><img src="branding-magnum-cantorum-logo.png" alt="Logo Magnum Cantorum preto e branco" loading="lazy"></a>
+          <a href="branding-magnum-cantorum-logo-red.png" target="_blank"><img src="branding-magnum-cantorum-logo-red.png" alt="Logo Magnum Cantorum vermelho" loading="lazy"></a>
+          <a href="branding-magnum-cantorum-logo-dark.png" target="_blank"><img src="branding-magnum-cantorum-logo-dark.png" alt="Logo Magnum Cantorum fundo escuro" loading="lazy"></a>
+          <a href="branding-magnum-cantorum-logo-salmon.png" target="_blank"><img src="branding-magnum-cantorum-logo-salmon.png" alt="Logo Magnum Cantorum fundo salmão" loading="lazy"></a>
+          <a href="branding-magnum-cantorum-poster.png" target="_blank"><img src="branding-magnum-cantorum-poster.png" alt="Cartaz Magnum Cantorum — Uma viagem pelo mundo do canto-coral" loading="lazy"></a>
+          <a href="branding-magnum-cantorum-poster-2.png" target="_blank"><img src="branding-magnum-cantorum-poster-2.png" alt="Cartaz Magnum Cantorum — Venha cantar com a gente" loading="lazy"></a>
+          <a href="branding-magnum-cantorum-poster-3.png" target="_blank"><img src="branding-magnum-cantorum-poster-3.png" alt="Cartaz Magnum Cantorum — Ensaio Aberto" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="pcard wide" data-cat="branding">
+        <div class="phead">
+          <span class="kicker">Branding</span>
+          <h4>Madalupi Trattoria</h4>
+          <p>Variações de logotipo e aplicações em material impresso para restaurante italiano.</p>
+        </div>
+        <div class="pshots n8">
+          <a href="branding-madalupi-logo.png" target="_blank"><img src="branding-madalupi-logo.png" alt="Logo Madalupi Trattoria" loading="lazy"></a>
+          <a href="branding-madalupi-logo-red.png" target="_blank"><img src="branding-madalupi-logo-red.png" alt="Logo Madalupi Trattoria vermelho sobre branco" loading="lazy"></a>
+          <a href="branding-madalupi-logo-redorange-bg.png" target="_blank"><img src="branding-madalupi-logo-redorange-bg.png" alt="Logo Madalupi Trattoria fundo vermelho" loading="lazy"></a>
+          <a href="branding-madalupi-logo-olive.png" target="_blank"><img src="branding-madalupi-logo-olive.png" alt="Logo Madalupi Trattoria fundo verde-oliva" loading="lazy"></a>
+          <a href="branding-madalupi-logo-olive-2.png" target="_blank"><img src="branding-madalupi-logo-olive-2.png" alt="Logo Madalupi Trattoria verde-oliva sobre branco" loading="lazy"></a>
+          <a href="branding-madalupi-pix-card.png" target="_blank"><img src="branding-madalupi-pix-card.png" alt="Cartão de pagamento PIX Madalupi Trattoria" loading="lazy"></a>
+          <a href="branding-madalupi-menu-mockup.png" target="_blank"><img src="branding-madalupi-menu-mockup.png" alt="Mockup de cardápio Madalupi Trattoria" loading="lazy"></a>
+          <a href="branding-madalupi-menu.jpeg" target="_blank"><img src="branding-madalupi-menu.jpeg" alt="Cardápio Madalupi Trattoria aplicado" loading="lazy"></a>
+        </div>
+      </div>
+
+      <!-- REDES SOCIAIS -->
+      <div class="pcard" data-cat="social">
+        <div class="phead">
+          <span class="kicker">Redes Sociais</span>
+          <h4>Ricall</h4>
+          <p>Conteúdo para Instagram de empresa de radiocomunicação.</p>
+        </div>
+        <div class="pshots n3">
+          <a href="social-ricall-1.png" target="_blank"><img src="social-ricall-1.png" alt="Post Ricall — Dia das Telecomunicações" loading="lazy"></a>
+          <a href="social-ricall-2.png" target="_blank"><img src="social-ricall-2.png" alt="Post Ricall — Cangaço Novo" loading="lazy"></a>
+          <a href="social-ricall-3.png" target="_blank"><img src="social-ricall-3.png" alt="Post Ricall — no The Town São Paulo" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="social">
+        <div class="phead">
+          <span class="kicker">Redes Sociais</span>
+          <h4>Portal Alumni Unesp</h4>
+          <p>Conteúdo institucional para portal de serviços a ex-alunos.</p>
+        </div>
+        <div class="pshots n3">
+          <a href="social-alumni-unesp-1.png" target="_blank"><img src="social-alumni-unesp-1.png" alt="Post Alumni Unesp — Conta pra gente" loading="lazy"></a>
+          <a href="social-alumni-unesp-2.png" target="_blank"><img src="social-alumni-unesp-2.png" alt="Post Alumni Unesp — Mapa de Egressos" loading="lazy"></a>
+          <a href="social-alumni-unesp-3.png" target="_blank"><img src="social-alumni-unesp-3.png" alt="Post Alumni Unesp — Natal Solidário" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="social">
+        <div class="phead">
+          <span class="kicker">Redes Sociais</span>
+          <h4>Nobrand</h4>
+          <p>Campanha para marca de sucos naturais.</p>
+        </div>
+        <div class="pshots n3">
+          <a href="social-nobrand-1.png" target="_blank"><img src="social-nobrand-1.png" alt="Post Nobrand — Tanque cheio de suco" loading="lazy"></a>
+          <a href="social-nobrand-2.png" target="_blank"><img src="social-nobrand-2.png" alt="Post Nobrand — Manga e Pêssego" loading="lazy"></a>
+          <a href="social-nobrand-3.png" target="_blank"><img src="social-nobrand-3.png" alt="Post Nobrand — Todas as alternativas anteriores" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="social">
+        <div class="phead">
+          <span class="kicker">Redes Sociais</span>
+          <h4>MRTC — Cross Training</h4>
+          <p>Conteúdo para Instagram de box de treino.</p>
+        </div>
+        <div class="pshots n3">
+          <a href="social-mrtc-1.png" target="_blank"><img src="social-mrtc-1.png" alt="Post MRTC Cross Training — Vem voar com a gente" loading="lazy"></a>
+          <a href="social-mrtc-2.png" target="_blank"><img src="social-mrtc-2.png" alt="Post MRTC Cross Training — De olho no calendário" loading="lazy"></a>
+          <a href="social-mrtc-3.png" target="_blank"><img src="social-mrtc-3.png" alt="Post MRTC Cross Training — Qual exercício mais te desafia" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="social">
+        <div class="phead">
+          <span class="kicker">Redes Sociais</span>
+          <h4>A Estrela do Mar</h4>
+          <p>Conteúdo para marca de terapias holísticas.</p>
+        </div>
+        <div class="pshots n3">
+          <a href="social-estrela-do-mar-1.png" target="_blank"><img src="social-estrela-do-mar-1.png" alt="Post A Estrela do Mar — hábitos" loading="lazy"></a>
+          <a href="social-estrela-do-mar-2.png" target="_blank"><img src="social-estrela-do-mar-2.png" alt="Post A Estrela do Mar — Dia das Mulheres" loading="lazy"></a>
+          <a href="social-estrela-do-mar-3.png" target="_blank"><img src="social-estrela-do-mar-3.png" alt="Post A Estrela do Mar — Reiki Nível I" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="social">
+        <div class="phead">
+          <span class="kicker">Redes Sociais</span>
+          <h4>Peau Bénie</h4>
+          <p>Conteúdo para marca de cosméticos.</p>
+        </div>
+        <div class="pshots n3">
+          <a href="social-peau-benie-1.png" target="_blank"><img src="social-peau-benie-1.png" alt="Post Peau Bénie — Chantilly de banho" loading="lazy"></a>
+          <a href="social-peau-benie-2.png" target="_blank"><img src="social-peau-benie-2.png" alt="Post Peau Bénie — Sabonete Mirra e Tonka" loading="lazy"></a>
+          <a href="social-peau-benie-3.png" target="_blank"><img src="social-peau-benie-3.png" alt="Post Peau Bénie — Sabonete Alecrim" loading="lazy"></a>
+        </div>
+      </div>
+
+      <!-- ILUSTRAÇÃO -->
+      <div class="pcard wide" data-cat="illustration">
+        <div class="phead">
+          <span class="kicker">Ilustração</span>
+          <h4>Aquarelas</h4>
+          <p>Estudos e ilustrações autorais em aquarela e nanquim.</p>
+        </div>
+        <div class="pshots n5">
+          <a href="ilustracao-urso.jpg" target="_blank"><img src="ilustracao-urso.jpg" alt="Ilustração aquarela urso polar" loading="lazy"></a>
+          <a href="ilustracao-peixe.jpg" target="_blank"><img src="ilustracao-peixe.jpg" alt="Ilustração aquarela peixe dourado" loading="lazy"></a>
+          <a href="ilustracao-arara.jpg" target="_blank"><img src="ilustracao-arara.jpg" alt="Ilustração aquarela arara" loading="lazy"></a>
+          <a href="ilustracao-rolling-stones.jpg" target="_blank"><img src="ilustracao-rolling-stones.jpg" alt="Ilustração The Rolling Stones" loading="lazy"></a>
+          <a href="ilustracao-good-bad-ugly.jpg" target="_blank"><img src="ilustracao-good-bad-ugly.jpg" alt="Ilustração The Good The Bad and The Ugly" loading="lazy"></a>
+        </div>
+      </div>
+
+      <!-- PRODUCT DESIGN -->
+      <div class="pcard wide" data-cat="product">
+        <div class="phead">
+          <span class="kicker">Product Design</span>
+          <h4>App Magnum Cantorum</h4>
+          <p>UI de login, cadastro, agenda de ensaios e biblioteca de partituras para app de coral.</p>
+        </div>
+        <div class="pshots n3">
+          <a href="product-magnum-app-login.png" target="_blank"><img src="product-magnum-app-login.png" alt="Telas de login e cadastro do app Magnum Cantorum" loading="lazy"></a>
+          <a href="product-magnum-app-agenda.png" target="_blank"><img src="product-magnum-app-agenda.png" alt="Telas de perfil, agenda e partituras do app Magnum Cantorum" loading="lazy"></a>
+          <a href="product-magnum-app-mockup-grid.png" target="_blank"><img src="product-magnum-app-mockup-grid.png" alt="Grade de telas de login do app Magnum Cantorum" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <span class="eyebrow">Vamos conversar</span>
+    <h2>Tem um projeto em mente?</h2>
+    <p>Me conta o que você precisa — design, automação ou os dois juntos. Respondo rápido.</p>
+    <a class="btn btn-primary" href="https://wa.me/5519983563079" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Varlei Giannei</span>
+    <span>Design · IA · Automação</span>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.cat-tab');
+  const cards = document.querySelectorAll('.pcard');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      cards.forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
