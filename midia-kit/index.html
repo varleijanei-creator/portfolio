@@ -62,7 +62,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 @keyframes float{50%{transform:translateY(-8px)}}
 
 /* hero */
-.hero{min-height:min(100svh,900px);display:grid;align-items:center;overflow:hidden}
+.hero{display:grid;align-items:center;overflow:hidden;padding-top:clamp(28px,3.5vw,52px)}
+.hero .face{margin-bottom:56px}
+.hero .face .stamp{left:-18px;bottom:-58px}
 .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
 .hero h1{font-size:clamp(62px,9vw,138px)}
 .hero h1 .strip{margin-top:10px}
@@ -148,7 +150,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 
 @media(max-width:900px){
  .hero .grid,.sol .grid,.fim .grid{grid-template-columns:1fr}
- .hero .face{max-width:330px;margin:10px auto 0}
+ .hero .face{max-width:330px;margin:10px auto 64px}
+ .hero .face .stamp{left:8px}
  .list3,.cs,.plans{grid-template-columns:1fr}
  .pw.rec{transform:none}
  .steps{grid-template-columns:1fr 1fr}
@@ -179,7 +182,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
   <div class="face">
    <span class="bg t1" aria-hidden="true"></span>
    <img class="float" src="img/varlei.webp" alt="Varlei Giannei sorrindo e piscando" width="600" height="766">
-   <div class="air stamp" style="right:-6px;bottom:8%;--r:-7deg"><div><span class="d">Direto pra marca</span><small>Entrega em um link</small></div></div>
+   <div class="air stamp" style="--r:-5deg"><div><span class="d">Direto pra marca</span><small>Entrega em um link</small></div></div>
   </div>
  </div>
  <svg class="edge" style="" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 L0,24 L17,38 L33,25 L50,16 L67,29 L83,13 L100,13 L117,43 L133,39 L150,30 L167,27 L183,38 L200,16 L217,11 L233,23 L250,26 L267,25 L283,24 L300,40 L317,35 L333,19 L350,31 L367,33 L383,35 L400,39 L417,10 L433,37 L450,39 L467,12 L483,33 L500,13 L517,39 L533,14 L550,25 L567,34 L583,27 L600,16 L617,14 L633,13 L650,16 L667,39 L683,19 L700,16 L717,36 L733,13 L750,16 L767,33 L783,31 L800,13 L817,17 L833,21 L850,39 L867,27 L883,15 L900,37 L917,17 L933,32 L950,16 L967,36 L983,23 L1000,11 L1000,60 Z" fill="#E2482B"/></svg>
