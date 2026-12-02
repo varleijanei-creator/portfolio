@@ -123,6 +123,35 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .cs .case:nth-child(1) .ph{transform:rotate(-2deg)}.cs .case:nth-child(2) .ph{transform:rotate(1.5deg)}.cs .case:nth-child(3) .ph{transform:rotate(-1deg)}
 
 /* precos */
+/* quem sou eu */
+.bg-yellow{background:var(--yellow);color:var(--ink)}
+.quem .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+.quem .d.t{font-size:clamp(50px,7vw,104px);line-height:1}
+.quem .txt p{font-size:18px;max-width:600px}
+.quem .txt p+p{margin-top:14px}
+.quem .fora{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.quem .fora span{border:2px solid var(--ink);padding:6px 12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;background:var(--cream)}
+.quem .fora span:nth-child(2n){transform:rotate(-2deg)}.quem .fora span:nth-child(3n){transform:rotate(1.5deg);background:var(--orange);color:var(--cream);border-color:var(--orange)}
+.pol{position:relative;margin:0;background:var(--cream);padding:10px 10px 0;filter:drop-shadow(0 12px 16px rgba(20,14,8,.3));rotate:var(--r,0deg)}
+.pol img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.pol figcaption{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;text-align:center;padding:10px 4px 12px}
+.pol::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:28px;margin-left:-45px;background:rgba(247,241,227,.75);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2}
+.quem .big{max-width:420px;margin:0 auto;--r:3deg}
+.quem .trip{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(50px,7vw,90px)}
+.quem .trip .pol:nth-child(1){--r:-4deg}.quem .trip .pol:nth-child(2){--r:3deg;margin-top:30px}.quem .trip .pol:nth-child(3){--r:-2deg}.quem .trip .pol:nth-child(4){--r:4deg;margin-top:24px}
+/* playlist */
+.play .grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(30px,5vw,70px);align-items:center}
+.play .d.t{font-size:clamp(44px,6vw,88px);line-height:1;color:var(--yellow)}
+.play p{font-size:18px;max-width:560px;margin-top:18px}
+.play .pol{max-width:300px;margin:0 auto;--r:-4deg;color:var(--ink)}
+.play iframe{display:block;width:100%;height:352px;border:0;border-radius:12px;margin-top:26px;background:#282828}
+@media (max-width:860px){
+ .quem .grid,.play .grid{grid-template-columns:1fr}
+ .quem .big{max-width:300px}
+ .quem .trip{grid-template-columns:repeat(2,1fr);gap:26px 18px}
+ .quem .trip .pol:nth-child(n){margin-top:0}
+ .play .pol{max-width:220px}
+}
 .precos .d.t{font-size:clamp(50px,7vw,104px);color:var(--yellow)}
 .precos .intro{max-width:640px;margin-top:20px;font-size:18px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,32px);margin-top:56px;align-items:stretch}
@@ -251,7 +280,30 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
    <div class="case rv"><div class="ph"><img src="img/kit-katoosh.webp" alt="Mídia kit dos Irmãos Katoosh" width="1200" height="675" loading="lazy"></div><h3>Irmãos Katoosh</h3><p>Volta ao mundo de veleiro e agora de avião. Títulos grandes, números que voam e a presença na mídia.</p></div>
   </div>
  </div>
- <svg class="edge" style="" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 L0,51 L17,32 L33,52 L50,36 L67,36 L83,17 L100,31 L117,18 L133,36 L150,34 L167,38 L183,17 L200,35 L217,27 L233,27 L250,29 L267,36 L283,25 L300,11 L317,15 L333,31 L350,19 L367,49 L383,25 L400,24 L417,27 L433,25 L450,38 L467,17 L483,35 L500,37 L517,35 L533,37 L550,24 L567,25 L583,35 L600,32 L617,11 L633,38 L650,25 L667,51 L683,12 L700,27 L717,33 L733,31 L750,25 L767,20 L783,21 L800,29 L817,28 L833,35 L850,37 L867,10 L883,20 L900,26 L917,17 L933,20 L950,31 L967,20 L983,31 L1000,12 L1000,60 Z" fill="#1B1814"/></svg>
+ <svg class="edge" style="" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 L0,51 L17,32 L33,52 L50,36 L67,36 L83,17 L100,31 L117,18 L133,36 L150,34 L167,38 L183,17 L200,35 L217,27 L233,27 L250,29 L267,36 L283,25 L300,11 L317,15 L333,31 L350,19 L367,49 L383,25 L400,24 L417,27 L433,25 L450,38 L467,17 L483,35 L500,37 L517,35 L533,37 L550,24 L567,25 L583,35 L600,32 L617,11 L633,38 L650,25 L667,51 L683,12 L700,27 L717,33 L733,31 L750,25 L767,20 L783,21 L800,29 L817,28 L833,35 L850,37 L867,10 L883,20 L900,26 L917,17 L933,20 L950,31 L967,20 L983,31 L1000,12 L1000,60 Z" fill="#F3E24A"/></svg>
+</section>
+
+<!-- quem -->
+<section class="band bg-yellow quem" id="quem">
+ <div class="wrap">
+  <div class="grid">
+   <div class="txt">
+    <p class="lbl rv">Quem tá por trás</p>
+    <h2 class="d t rv" style="margin-top:14px">Prazer, <span class="strip"><span class="d">Varlei.</span></span></h2>
+    <p class="rv" style="margin-top:26px">Sou designer há mais de 12 anos. Passei por design gráfico, cenografia, editorial e educação social, e trabalhei com APAE, Instituto Toca, NEAB/UFSCar e agência BTZ. Fui nômade digital pela Ásia e pela Europa, e hoje junto design com automação e IA, de São Carlos.</p>
+    <p class="rv">Acho que é por isso que cada kit sai diferente: eu gosto de gente que tem muitas versões.</p>
+    <div class="fora rv"><span>Tarô</span><span>Aquarela</span><span>Canto em dois coros</span><span>Escrita</span><span>Alemão</span><span>Estrada</span></div>
+   </div>
+   <figure class="pol big rv"><img src="img/eu-retrato.webp" alt="Varlei sorrindo" width="720" height="900" loading="lazy"><figcaption>Oi, sou eu</figcaption></figure>
+  </div>
+  <div class="trip">
+   <figure class="pol rv"><img src="img/eu-amsterda.webp" alt="Varlei em Amsterdã" width="480" height="600" loading="lazy"><figcaption>Amsterdã</figcaption></figure>
+   <figure class="pol rv"><img src="img/eu-vietna.webp" alt="Varlei num arrozal no Vietnã" width="480" height="600" loading="lazy"><figcaption>Vietnã</figcaption></figure>
+   <figure class="pol rv"><img src="img/eu-china.webp" alt="Varlei perto de uma ponte de pedra na China" width="480" height="600" loading="lazy"><figcaption>China</figcaption></figure>
+   <figure class="pol rv"><img src="img/eu-chiangmai.webp" alt="Varlei em Chiang Mai" width="480" height="600" loading="lazy"><figcaption>Chiang Mai</figcaption></figure>
+  </div>
+ </div>
+ <svg class="edge" style="" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 L0,26 L17,39 L33,33 L50,30 L67,11 L83,32 L100,25 L117,35 L133,22 L150,12 L167,36 L183,31 L200,39 L217,26 L233,29 L250,12 L267,24 L283,14 L300,34 L317,11 L333,12 L350,21 L367,21 L383,36 L400,27 L417,26 L433,18 L450,16 L467,27 L483,14 L500,37 L517,20 L533,27 L550,10 L567,20 L583,18 L600,32 L617,12 L633,49 L650,27 L667,22 L683,39 L700,22 L717,18 L733,13 L750,35 L767,34 L783,46 L800,50 L817,33 L833,30 L850,24 L867,29 L883,26 L900,15 L917,32 L933,22 L950,27 L967,23 L983,33 L1000,20 L1000,60 Z" fill="#1B1814"/></svg>
 </section>
 
 <!-- precos -->
@@ -301,6 +353,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
    <span class="bg t5" aria-hidden="true"></span>
    <img class="float" src="img/varlei.webp" alt="" width="600" height="766" loading="lazy">
    <span class="rubber stamp" style="position:absolute;left:0;top:6%;color:var(--yellow);--r:-9deg;z-index:4">Próximo destino<small>seu kit</small></span>
+  </div>
+ </div>
+ <svg class="edge" style="" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 L0,15 L17,20 L33,25 L50,24 L67,18 L83,31 L100,30 L117,36 L133,17 L150,32 L167,16 L183,36 L200,16 L217,10 L233,17 L250,26 L267,26 L283,28 L300,13 L317,38 L333,31 L350,15 L367,31 L383,22 L400,13 L417,28 L433,20 L450,35 L467,13 L483,27 L500,29 L517,16 L533,29 L550,35 L567,26 L583,14 L600,37 L617,35 L633,22 L650,22 L667,14 L683,35 L700,14 L717,38 L733,27 L750,15 L767,30 L783,25 L800,24 L817,33 L833,23 L850,28 L867,22 L883,37 L900,15 L917,39 L933,31 L950,35 L967,33 L983,39 L1000,38 L1000,60 Z" fill="#1B1814"/></svg>
+</section>
+<!-- playlist -->
+<section class="band bg-ink play" id="play">
+ <div class="wrap grid">
+  <figure class="pol rv"><img src="img/eu-ceu.webp" alt="Varlei sorrindo olhando pro céu" width="480" height="600" loading="lazy"><figcaption>Trilha sonora</figcaption></figure>
+  <div>
+   <p class="lbl rv" style="color:var(--orange)">Enquanto você decide</p>
+   <h2 class="d t rv" style="margin-top:14px">Dá o play enquanto pensa.</h2>
+   <p class="rv">Uma playlist minha pra você ler os preços, pensar no kit ou só curtir. Tem de tudo um pouco, que nem eu.</p>
+   <iframe class="rv" title="Playlist do Varlei no Spotify" src="https://open.spotify.com/embed/playlist/3P0ehy7DfHr0NDVphGpJ6X?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </div>
  </div>
 </section>
